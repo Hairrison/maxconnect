@@ -14,3 +14,7 @@ venv/
 # sistema
 .DS_Store
 Thumbs.db
+# build do executável
+build/
+dist/
+.venv-build/

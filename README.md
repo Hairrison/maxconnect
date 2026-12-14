@@ -142,7 +142,18 @@ flowchart LR
 
 ## Instalação
 
-### Windows
+### Windows: executável (sem instalar Python)
+1. Baixe o `MaxConnect.exe` gerado pelo GitHub Actions (aba **Actions → Build Windows EXE → Artifacts**) ou anexado a uma release (`MaxConnect-windows-x64.zip`).
+2. Coloque o `.exe` em uma pasta com permissão de escrita (ex.: `C:\MaxConnect`, **não** em `Arquivos de Programas`). O `config.yaml` e a pasta `data\` são criados ao lado dele.
+3. Dê dois cliques, de preferência com **Executar como administrador** para enxergar as conexões de todos os processos. O navegador abre em `http://localhost:8650`, e a senha inicial aparece no console e em `data\senha_inicial.txt`.
+
+Opções: `MaxConnect.exe --port 8650 --host 0.0.0.0 --no-browser --debug`. Para iniciar com o Windows, crie uma tarefa no Agendador de Tarefas com o gatilho *Ao fazer logon* e a opção *Executar com privilégios mais altos*.
+
+O executável não é assinado digitalmente, por isso o SmartScreen pode exibir *"O Windows protegeu o computador"* (clique em *Mais informações → Executar assim mesmo*). Confira a integridade com `MaxConnect.exe.sha256` (`Get-FileHash MaxConnect.exe`).
+
+Para gerar o `.exe` você mesmo, execute `build_exe.bat` no Windows. O resultado fica em `dist\MaxConnect.exe`. Em qualquer sistema, também é possível usar `pip install pyinstaller` seguido de `pyinstaller --noconfirm packaging/maxconnect.spec`.
+
+### Windows: a partir do código-fonte
 1. Instale o [Python 3.10+](https://www.python.org/downloads/) marcando *Add to PATH*.
 2. Clone ou baixe o repositório.
 3. Execute `iniciar_windows.bat`, de preferência **como Administrador** para enxergar as conexões de todos os processos.
@@ -264,7 +275,9 @@ maxconnect/
 ├── run.py                  # ponto de entrada (CLI)
 ├── config.example.yaml
 ├── requirements.txt
-├── iniciar_windows.bat
+├── iniciar_windows.bat · build_exe.bat
+├── packaging/            # spec do PyInstaller, ícone e metadados do .exe
+├── .github/workflows/     # build automático do MaxConnect.exe no Windows
 ├── Dockerfile · docker-compose.yml
 ├── deploy/maxconnect.service
 ├── docs/                   # logo e capturas de tela
